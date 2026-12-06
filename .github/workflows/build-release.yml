@@ -74,7 +74,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxkbfile-dev pkg-config libkrb5-dev libxss1 dbus xvfb libgtk-3-0 libgbm1 fakeroot dpkg rpm
+          sudo apt-get install -y libkrb5-dev libx11-dev libxkbfile-dev libxss-dev libgtk-3-dev libgbm-dev pkg-config libxss1 dbus xvfb libgtk-3-0 libgbm1 fakeroot dpkg rpm
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
