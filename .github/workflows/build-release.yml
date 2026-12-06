@@ -1,0 +1,134 @@
+name: Build Cortex Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-branding:
+    name: Verify Cortex branding
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Assert product identity is Cortex
+        run: |
+          node -e "
+          const p = require('./product.json');
+          const pkg = require('./package.json');
+          const checks = [
+            ['nameShort', p.nameShort, 'Cortex'],
+            ['nameLong', p.nameLong, 'Cortex'],
+            ['applicationName', p.applicationName, 'Cortex'],
+            ['dataFolderName', p.dataFolderName, '.cortex'],
+            ['urlProtocol', p.urlProtocol, 'cortex'],
+            ['package.name', pkg.name, 'cortex'],
+          ];
+          let ok = true;
+          for (const [k, got, want] of checks) {
+            if (got !== want) { console.error('FAIL ' + k + ': ' + got + ' != ' + want); ok = false; }
+            else { console.log('ok ' + k + ' = ' + got); }
+          }
+          if (!ok) process.exit(1);
+          "
+
+  build:
+    name: Build ${{ matrix.label }}
+    needs: verify-branding
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            label: Windows x64
+            platform: win32-x64
+          - os: ubuntu-latest
+            label: Linux x64
+            platform: linux-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libkrb5-dev libx11-dev libxkbfile-dev libxss-dev libgtk-3-dev libgbm-dev pkg-config libxss1 dbus xvfb libgtk-3-0 libgbm1 fakeroot dpkg rpm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Compile
+        run: npx npm-run-all --max-old-space-size=4095 -lp compile download-builtin-extensions
+
+      - name: Package (Windows archive)
+        if: runner.os == 'Windows'
+        run: npx gulp vscode-win32-x64-archive
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: npx gulp vscode-linux-x64
+
+      - name: Create Linux tarball
+        if: runner.os == 'Linux'
+        run: |
+          cd ..
+          tar -czf cortex-linux-x64.tar.gz VSCode-linux-x64
+
+      - name: Create Linux .deb
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: npx gulp vscode-linux-x64-build-deb
+
+      - name: Collect artifacts
+        shell: bash
+        run: |
+          mkdir -p dist
+          shopt -s nullglob
+          for f in ../VSCode-win32-x64*.zip ../VSCode-win32-x64*.exe ../cortex-linux-x64.tar.gz ../VSCode-linux-x64*.deb ../VSCode-linux-x64*.rpm; do
+            [ -e "$f" ] && cp "$f" dist/ || true
+          done
+          ls -la dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cortex-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**/*
+          generate_release_notes: true
