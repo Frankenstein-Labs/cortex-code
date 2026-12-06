@@ -77,18 +77,18 @@ jobs:
           sudo apt-get install -y libxkbfile-dev pkg-config libkrb5-dev libxss1 dbus xvfb libgtk-3-0 libgbm1 fakeroot dpkg rpm
 
       - name: Install dependencies
-        run: yarn install --network-timeout 180000
+        run: npm install --no-audit --no-fund
 
       - name: Compile
-        run: yarn npm-run-all --max-old-space-size=4095 -lp compile download-builtin-extensions
+        run: npx npm-run-all --max-old-space-size=4095 -lp compile download-builtin-extensions
 
       - name: Package (Windows archive)
         if: runner.os == 'Windows'
-        run: yarn gulp vscode-win32-x64-archive
+        run: npx gulp vscode-win32-x64-archive
 
       - name: Package (Linux)
         if: runner.os == 'Linux'
-        run: yarn gulp vscode-linux-x64
+        run: npx gulp vscode-linux-x64
 
       - name: Create Linux tarball
         if: runner.os == 'Linux'
@@ -99,7 +99,7 @@ jobs:
       - name: Create Linux .deb
         if: runner.os == 'Linux'
         continue-on-error: true
-        run: yarn gulp vscode-linux-x64-build-deb
+        run: npx gulp vscode-linux-x64-build-deb
 
       - name: Collect artifacts
         shell: bash
