@@ -1,100 +1,49 @@
-# PearAI: The Open Source AI-Powered Code Editor
+# Cortex
 
-## Note: This is our fork of VSCode. Our main functionality lives in our submodule, which you can find here: https://github.com/trypear/pearai-submodule. The number of commits to this repository will be fewer than our submodule.
+**Cortex** is an open-source AI code editor by [Frankenstein-Labs](https://github.com/Frankenstein-Labs), built on the Code-OSS (VS Code) engine. It combines a familiar editor, a first-class AI coding agent, and first-party integrations with **Cortex.0** and **Hugging Face Inference**.
 
-Supercharge your development with an editor designed for less coding, using AI. PearAI is a fork of VSCode, and PearAI Submodule (https://github.com/trypear/pearai-submodule) is a fork of Continue. This is our starting point, and we aim to reduce the time from ideation to conception for your product development by achieving the most seamless integration with AI.
+## Highlights
 
-To download the full app, visit our homepage at https://trypear.ai.
+- Familiar Code-OSS workbench: editor, terminal, debugger, source control, extensions.
+- Built-in AI agent for code generation, editing, repository understanding and terminal workflows.
+- Cortex.0 and Hugging Face Inference integration.
+- Open VSX extension gallery.
+- Available for Windows (x64) and Linux (x64); macOS support is investigated separately.
 
+## Repository layout
 
+```
+cortex-code/
+  src/            editor core and workbench
+  extensions/     built-in extensions (incl. AI agent)
+  build/          build and packaging scripts
+  product.json    product identity and configuration
+  resources/      icons, logos and platform assets
+```
 
-## Features
-* **Knows your code** - Pear has context on your codebase so you can ask questions directly (code is stored locally on your computer).
-* **UI/UX focused** - Pear puts the user experience first, making developing as seamless as possible.
-* **Familiar feel** - Pear is a fork of VSCode, so you can pick up exactly where you left off.
+## Development
 
-See all features [here](https://trypear.ai/docs).
+Requirements: Node.js 20+, Python 3, a C++ toolchain and `yarn`.
 
-## Master Doc
+```bash
+yarn install
+yarn compile
+yarn watch        # for iterative development
+./scripts/code.sh # launch the editor
+```
 
-Our [Master Document](https://docs.google.com/document/d/14jusGNbGRPT8X6GgEDbP1iab5q4X7_y-eFXK7Ky57IQ/edit) contains all links relevant to PearAI.
+## Build and release
 
-## Contributing
-Go [here](https://github.com/trypear/pearai-master/blob/main/README.md) for the setup and contributing information.
+Desktop releases are produced by GitHub Actions
+(`.github/workflows/build-release.yml`) for Windows and Linux and published as
+GitHub Releases. The Cortex website resolves download links from the latest
+release of this repository.
 
-Got any questions? join the [PearAI Discord](https://discord.gg/7QMraJUsQt)!
+## Branding
 
-Curious about our stack?
-- PearAI is in TypeScript/Electron.js
-- PearAI landing page is Next.js/React with Supabase auth (TailwindCSS + Shadcn)
-- PearAI backend is a Python Flask server with Supabase database
-- Logging/Telemetry is done with Axiom
+Product identity lives in `product.json`. Upstream VS Code attribution and
+license notices are preserved in `LICENSE.txt` and `ThirdPartyNotices.txt`.
 
 ## License
-Pear OSS is licensed under the Apache 2.0 license. See the LICENSE file for details.
 
-## Contact
-For any questions or issues, please open an issue or reach out in the PearAI [Discord](https://discord.gg/7QMraJUsQt).
-
-## Acknowledgements
-
-Thanks to these wonderful people who have contributed to this project:
-- [nang-dev](https://github.com/nang-dev)
-- [Fryingpannn](https://github.com/Fryingpannn)
-- [ItWasEnder](https://github.com/ItWasEnder)
-- [Ellahinator](https://github.com/Ellahinator)
-- [akash3444](https://github.com/akash3444)
-- [Himanshu-Singh-Chauhan](https://github.com/Himanshu-Singh-Chauhan)
-- [gedeondoescode](https://github.com/gedeondoescode)
-- [shrix1](https://github.com/shrix1)
-- [MaySoMusician](https://github.com/MaySoMusician)
-- [cqdev-co](https://github.com/cqdev-co)
-- [ICEPrey](https://github.com/ICEPrey)
-- [Trifall](https://github.com/Trifall)
-- [strawberrywz](https://github.com/strawberrywz)
-- [jspEclipse](https://github.com/jspEclipse)
-- [Zhethan](https://github.com/Zhethan)
-- [Mex777](https://github.com/Mex777)
-- [SHADOW-LIGHTS](https://github.com/SHADOW-LIGHTS)
-- [dscreet](https://github.com/dscreet)
-- [Ibinola](https://github.com/Ibinola)
-- [jarrensj](https://github.com/jarrensj)
-- [timknappe](https://github.com/timknappe)
-- [ImBIOS](https://github.com/ImBIOS)
-- [benleembruggen](https://github.com/benleembruggen)
-- [bandarussr](https://github.com/bandarussr)
-- [cwclancy](https://github.com/cwclancy)
-- [happinyz](https://github.com/happinyz)
-- [jwhitt3r](https://github.com/jwhitt3r)
-- [veerbia](https://github.com/veerbia)
-- [Alexx1105](https://github.com/Alexx1105)
-- [aura0003](https://github.com/aura0003)
-- [Dmedina20](https://github.com/Dmedina20)
-- [Failure-Tech](https://github.com/Failure-Tech)
-- [nicolas-giannantonio](https://github.com/nicolas-giannantonio)
-- [tanishq-xin](https://github.com/tanishq-xin)
-- [tomasohCHOM](https://github.com/tomasohCHOM)
-- [Justain-Train](https://github.com/Justain-Train)
-- [anisharaz](https://github.com/anisharaz)
-- [sea-lene](https://github.com/sea-lene)
-- [wflore19](https://github.com/wflore19)
-- [MaxFSP](https://github.com/MaxFSP)
-- [AdityaBhate](https://github.com/AdityaBhate)
-- [jpan8866](https://github.com/jpan8866)
-- [somwrks](https://github.com/somwrks)
-- [seanlodhammar](https://github.com/seanlodhammar)
-- [Yashasewi](https://github.com/Yashasewi)
-- [jespiron](https://github.com/jespiron)
-- [Pockylee](https://github.com/Pockylee)
-- [quangcito](https://github.com/quangcito)
-- [oracle-code](https://github.com/oracle-code)
-- [Hi-Van](https://github.com/Hi-Van)
-- [jeffrey-zang](https://github.com/jeffrey-zang)
-- [MitchTM17](https://github.com/MitchTM17)
-- [Alvarixxs](https://github.com/Alvarixxs)
-- [vedantgrover](https://github.com/vedantgrover)
-- [Vincexodus](https://github.com/Vincexodus)
-- [AkMoh](https://github.com/AkMoh)
-
-Feel free to join them and contribute!
-
+MIT. See [LICENSE.txt](LICENSE.txt).
