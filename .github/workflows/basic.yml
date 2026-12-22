@@ -68,6 +68,11 @@ jobs:
       - name: Compile and Download
         run: npm exec -- npm-run-all -lp compile "electron x64"
 
+      - name: Configure Electron sandbox
+        run: |
+          sudo chown root .build/electron/chrome-sandbox
+          sudo chmod 4755 .build/electron/chrome-sandbox
+
       - name: Run Unit Tests
         id: electron-unit-tests
         run: DISPLAY=:10 ./scripts/test.sh
