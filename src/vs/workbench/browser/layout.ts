@@ -1563,30 +1563,30 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 		// Make sure the editor takes up 100% of the available space
 		const editorPart = this.getPart(Parts.EDITOR_PART);
 		if (editorPart) {
-				this.centerMainEditorLayout(false, false);
-				this.editorPartView
+			this.centerMainEditorLayout(false, false);
+			this.editorPartView
 
-				// Get the current size and position
-				const size = this.getSize(Parts.EDITOR_PART);
-				const position = editorPart.element.getBoundingClientRect();
+			// Get the current size and position
+			const size = this.getSize(Parts.EDITOR_PART);
+			const position = editorPart.element.getBoundingClientRect();
 
-				// Force editor width to fill available space by calculating the width
-				// based on container width minus auxiliary bar width (if visible)
-				const containerWidth = this.mainContainer.getBoundingClientRect().width;
-				const auxiliaryBarWidth = this.isVisible(Parts.AUXILIARYBAR_PART) ?
-						this.getSize(Parts.AUXILIARYBAR_PART).width : 0;
+			// Force editor width to fill available space by calculating the width
+			// based on container width minus auxiliary bar width (if visible)
+			const containerWidth = this.mainContainer.getBoundingClientRect().width;
+			const auxiliaryBarWidth = this.isVisible(Parts.AUXILIARYBAR_PART) ?
+				this.getSize(Parts.AUXILIARYBAR_PART).width : 0;
 
-				// Calculate the width the editor should have
-				const editorWidth = containerWidth - auxiliaryBarWidth;
+			// Calculate the width the editor should have
+			const editorWidth = containerWidth - auxiliaryBarWidth;
 
-				// Update the editor part size
-				this.setSize(Parts.EDITOR_PART, {
-						width: editorWidth,
-						height: size.height
-				});
+			// Update the editor part size
+			this.setSize(Parts.EDITOR_PART, {
+				width: editorWidth,
+				height: size.height
+			});
 
-				// Now layout the editor part with the new size
-				editorPart.layout(editorWidth, size.height, position.top, position.left);
+			// Now layout the editor part with the new size
+			editorPart.layout(editorWidth, size.height, position.top, position.left);
 		}
 
 		// Use the editorPartView to ensure it takes full width
@@ -1596,14 +1596,14 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
 			// Calculate the available width (container width minus auxiliary bar if visible)
 			const auxiliaryBarWidth = this.isVisible(Parts.AUXILIARYBAR_PART) ?
-					this.getSize(Parts.AUXILIARYBAR_PART).width : 0;
+				this.getSize(Parts.AUXILIARYBAR_PART).width : 0;
 
 			// Calculate the width the editor should have
 			const editorWidth = containerRect.width - auxiliaryBarWidth;
 
 			// Calculate the height (take into account panel if visible)
 			const panelHeight = this.isVisible(Parts.PANEL_PART) ?
-					this.getSize(Parts.PANEL_PART).height : 0;
+				this.getSize(Parts.PANEL_PART).height : 0;
 			const editorHeight = containerRect.height - panelHeight;
 
 			// Get the current position of the editor element
@@ -1611,10 +1611,10 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
 			// Call layout with all required parameters
 			this.editorPartView.layout(
-					editorWidth,         // width - ensure it takes full available width
-					editorHeight,        // height - based on container minus panel
-					editorRect.top,      // top - keep current top position
-					editorRect.left      // left - keep current left position
+				editorWidth,         // width - ensure it takes full available width
+				editorHeight,        // height - based on container minus panel
+				editorRect.top,      // top - keep current top position
+				editorRect.left      // left - keep current left position
 			);
 		}
 
@@ -1820,13 +1820,13 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
 	toggleCreatorMode(skipLayout?: boolean): void {
 		if (this.isCreatorModeActive()) {
-				this.exitCreatorMode();
+			this.exitCreatorMode();
 		} else {
-				this.enterCreatorMode();
+			this.enterCreatorMode();
 		}
 
 		if (!skipLayout) {
-				this.layout();
+			this.layout();
 		}
 	}
 

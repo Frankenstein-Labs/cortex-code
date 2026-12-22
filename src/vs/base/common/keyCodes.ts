@@ -834,9 +834,9 @@ export namespace KeyModUtils {
 			}
 			return 'Ctrl';
 		}
-		if (keyMod & KeyMod.Shift) {return 'Shift';}
-		if (keyMod & KeyMod.Alt) {return 'Alt';}
-		if (keyMod & KeyMod.WinCtrl) {return 'Win';}
+		if (keyMod & KeyMod.Shift) { return 'Shift'; }
+		if (keyMod & KeyMod.Alt) { return 'Alt'; }
+		if (keyMod & KeyMod.WinCtrl) { return 'Win'; }
 		return '';
 	}
 }

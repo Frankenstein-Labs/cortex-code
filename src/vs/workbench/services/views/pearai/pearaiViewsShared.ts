@@ -1,3 +1,8 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
 export type PearAIView = 'chat' | 'agent' | 'search' | 'memory';
 
 export const PearAIChatExtensionId = 'workbench.view.extension.pearaiChat';
@@ -6,10 +11,10 @@ export const PearAIMemoryExtensionId = 'workbench.view.extension.pearaiMemory';
 export const PearAIRooExtensionId = 'workbench.view.extension.pearai-roo-cline';
 
 export const PEARAI_VIEWS = {
-  chat: PearAIChatExtensionId,
-  agent: PearAIRooExtensionId,
-  search: PearAISearchExtensionId,
-  memory: PearAIMemoryExtensionId
+	chat: PearAIChatExtensionId,
+	agent: PearAIRooExtensionId,
+	search: PearAISearchExtensionId,
+	memory: PearAIMemoryExtensionId
 } as const;
 
 export const auxiliaryBarAllowedViewContainerIDs = ['workbench.view.extension.pearai', 'workbench.view.extension.pearai-roo-cline', 'workbench.views.service.auxiliarybar'];
