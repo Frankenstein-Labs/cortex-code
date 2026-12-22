@@ -27,6 +27,21 @@ function hygiene(some, linting = true) {
 
 	let errorCount = 0;
 
+	// A fork may point extensionsGallery at a third-party marketplace (open-vsx);
+	// Microsoft's marketplace may not be used.
+	const microsoftGalleries = ['marketplace.visualstudio.com', 'gallery.vsassets.io'];
+	const productJson = es.through(function (file) {
+		const product = JSON.parse(file.contents.toString('utf8'));
+		const serviceUrl = product.extensionsGallery && product.extensionsGallery.serviceUrl;
+
+		if (serviceUrl && microsoftGalleries.some(g => serviceUrl.includes(g))) {
+			console.error(`product.json: 'extensionsGallery' points at ${serviceUrl}, which is not allowed`);
+			errorCount++;
+		}
+
+		this.emit('data', file);
+	});
+
 	const unicode = es.through(function (file) {
 		const lines = file.contents.toString('utf8').split(/\r\n|\r|\n/);
 		file.__lines = lines;
@@ -133,6 +148,7 @@ function hygiene(some, linting = true) {
 		input = some;
 	}
 
+	const productJsonFilter = filter('product.json', { restore: true });
 	const snapshotFilter = filter(['**', '!**/*.snap', '!**/*.snap.actual']);
 	const yarnLockFilter = filter(['**', '!**/yarn.lock']);
 	const unicodeFilterStream = filter(unicodeFilter, { restore: true });
@@ -141,6 +157,9 @@ function hygiene(some, linting = true) {
 		.pipe(filter((f) => !f.stat.isDirectory()))
 		.pipe(snapshotFilter)
 		.pipe(yarnLockFilter)
+		.pipe(productJsonFilter)
+		.pipe(process.env['BUILD_SOURCEVERSION'] ? es.through() : productJson)
+		.pipe(productJsonFilter.restore)
 		.pipe(unicodeFilterStream)
 		.pipe(unicode)
 		.pipe(unicodeFilterStream.restore)
