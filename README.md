@@ -23,12 +23,12 @@ cortex-code/
 
 ## Development
 
-Requirements: Node.js 20+, Python 3, a C++ toolchain and `yarn`.
+Requirements: Node.js 20.18.0 or later, Python 3, a C++ toolchain and npm.
 
 ```bash
-yarn install
-yarn compile
-yarn watch        # for iterative development
+npm ci            # install dependencies
+npm run compile   # build the sources
+npm run watch     # for iterative development
 ./scripts/code.sh # launch the editor
 ```
 

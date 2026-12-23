@@ -5,6 +5,10 @@
 
 'use strict';
 
+// eslint 8 only reads the flat eslint.config.js when this flag is set; without
+// it the legacy resolver looks for .eslintrc.*, which this repository does not ship.
+process.env.ESLINT_USE_FLAT_CONFIG = process.env.ESLINT_USE_FLAT_CONFIG ?? 'true';
+
 const { ESLint } = require('eslint');
 const { Transform } = require('stream');
 const { relative } = require('path');
