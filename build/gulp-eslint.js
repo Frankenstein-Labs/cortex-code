@@ -5,11 +5,12 @@
 
 'use strict';
 
-// eslint 8 only reads the flat eslint.config.js when this flag is set; without
-// it the legacy resolver looks for .eslintrc.*, which this repository does not ship.
-process.env.ESLINT_USE_FLAT_CONFIG = process.env.ESLINT_USE_FLAT_CONFIG ?? 'true';
-
 const { ESLint } = require('eslint');
+// eslint 8 exports the legacy resolver as `ESLint` and keeps the flat one under
+// `use-at-your-own-risk`; this repository ships eslint.config.js only, so the
+// legacy resolver would find no configuration at all.
+const { FlatESLint } = require('eslint/use-at-your-own-risk');
+const Linter = FlatESLint ?? ESLint;
 const { Transform } = require('stream');
 const { relative } = require('path');
 const fancyLog = require('fancy-log');
@@ -19,7 +20,7 @@ const fancyLog = require('fancy-log');
  * @returns {stream} gulp file stream
  */
 function eslint(action) {
-	const linter = new ESLint({});
+	const linter = new Linter({});
 	const formatter = linter.loadFormatter('compact');
 
 	const results = [];
