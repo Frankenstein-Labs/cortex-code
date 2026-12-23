@@ -101,6 +101,7 @@
 			"scope": [
 				"keyword.control",
 				"keyword.operator.optional",
+				"keyword.operator.ternary",
 				"constant.other.color",
 				"punctuation",
 				"meta.tag",

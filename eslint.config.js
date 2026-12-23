@@ -747,21 +747,7 @@ export default tseslint.config(
 			parser: tseslint.parser,
 		},
 		rules: {
-			'no-restricted-imports': [
-				'warn',
-				{
-					'paths': [
-						{
-							'name': 'electron',
-							'allowImportNames': [
-								'net',
-								'system-preferences',
-							],
-							'message': 'Only net and system-preferences are allowed to be imported from electron'
-						}
-					]
-				}
-			]
+			'local/code-electron-imports': 'warn'
 		}
 	},
 	{
