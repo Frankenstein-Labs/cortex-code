@@ -51,9 +51,10 @@ async function assertUnchangedTokens(fixturesPath: string, resultsPath: string, 
 }
 
 function hasThemeChange(d: any, p: any): boolean {
-	const keys = Object.keys(d);
-	for (const key of keys) {
-		if (d[key] !== p[key]) {
+	// The fork ships extra themes (pearai_dark, pearai_light, hacker) that the
+	// upstream snapshots do not know about: only compare shared themes.
+	for (const key of Object.keys(d)) {
+		if (p && key in p && d[key] !== p[key]) {
 			return true;
 		}
 	}

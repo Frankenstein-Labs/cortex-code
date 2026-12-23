@@ -2,12 +2,12 @@
 
 # Function to check the operating system
 check_os() {
-  case "$(uname -s)" in
-    Linux*)     os="Linux";;
-    Darwin*)    os="Mac";;
-    CYGWIN*|MINGW32*|MSYS*|MINGW*) os="Windows";;
-    *)          os="Unknown";;
-  esac
+	case "$(uname -s)" in
+	Linux*)     os="Linux";;
+	Darwin*)    os="Mac";;
+	CYGWIN*|MINGW32*|MSYS*|MINGW*) os="Windows";;
+	*)          os="Unknown";;
+	esac
 }
 
 check_os
@@ -15,14 +15,14 @@ printf "\n\nDetected operating system: $os\n\n"
 
 # If the OS is Windows, give warning and prompt user to continue
 if [ "$os" == "Windows" ]; then
-  	echo "This script is for unix systems (mac, linux)"
+		echo "This script is for unix systems (mac, linux)"
 	echo -e "Symbolic links might not work properly on Windows, please run windows scripts"
 	read -n 1 -s -r -p "Press any key to exit or enter to continue..."
 	# Check the user's input
-  	if [ "$REPLY" != "" ]; then
-    	echo -e "\n\e[91mExiting...\e[0m"
-    	exit
-  	fi
+		if [ "$REPLY" != "" ]; then
+		echo -e "\n\e[91mExiting...\e[0m"
+		exit
+		fi
 fi
 
 
@@ -48,14 +48,14 @@ echo -e "\nInitializing sub-modules..."
 
 # Check if the submodule directory already exists
 if [ -d "$app_dir/extensions/pearai-submodule" ]; then
-    echo "Removing existing pearai-submodule directory"
-    execute "rm -rf $app_dir/extensions/pearai-submodule" "Failed to remove existing pearai-submodule directory"
+	echo "Removing existing pearai-submodule directory"
+	execute "rm -rf $app_dir/extensions/pearai-submodule" "Failed to remove existing pearai-submodule directory"
 fi
 
 # Check if the PearAI Roo Code directory already exists
 if [ -d "$app_dir/extensions/PearAI-Roo-Code" ]; then
-    echo "Removing existing PearAI-Roo-Code directory"
-    execute "rm -rf $app_dir/extensions/PearAI-Roo-Code" "Failed to remove existing PearAI-Roo-Code directory"
+	echo "Removing existing PearAI-Roo-Code directory"
+	execute "rm -rf $app_dir/extensions/PearAI-Roo-Code" "Failed to remove existing PearAI-Roo-Code directory"
 fi
 
 # Clone the submodule extension folder

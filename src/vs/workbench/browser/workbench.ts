@@ -356,7 +356,7 @@ export class Workbench extends Layout {
 				});
 			}
 
-			if(id === Parts.PEARCREATOROVERLAY_PART) {
+			if (id === Parts.PEARCREATOROVERLAY_PART) {
 				instantiationService.invokeFunction(accessor => {
 					accessor.get(ICreatorOverlayService);
 				});

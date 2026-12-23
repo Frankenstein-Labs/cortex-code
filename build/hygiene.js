@@ -27,11 +27,15 @@ function hygiene(some, linting = true) {
 
 	let errorCount = 0;
 
+	// A fork may point extensionsGallery at a third-party marketplace (open-vsx);
+	// Microsoft's marketplace may not be used.
+	const microsoftGalleries = ['marketplace.visualstudio.com', 'gallery.vsassets.io'];
 	const productJson = es.through(function (file) {
 		const product = JSON.parse(file.contents.toString('utf8'));
+		const serviceUrl = product.extensionsGallery && product.extensionsGallery.serviceUrl;
 
-		if (product.extensionsGallery) {
-			console.error(`product.json: Contains 'extensionsGallery'`);
+		if (serviceUrl && microsoftGalleries.some(g => serviceUrl.includes(g))) {
+			console.error(`product.json: 'extensionsGallery' points at ${serviceUrl}, which is not allowed`);
 			errorCount++;
 		}
 

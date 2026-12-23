@@ -135,14 +135,14 @@
 
 /* File Name Styles */
 .monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-no-workspace .recent-item .name {
-    font-weight: normal;
-    color: var(--vscode-foreground);
+	font-weight: normal;
+	color: var(--vscode-foreground);
 }
 
 /* Path Styles */
 .monaco-workbench .part.editor > .content .editor-group-container > .editor-group-watermark-no-workspace .recent-item .path {
-    opacity: 0.6;
-    color: var(--vscode-editorWatermark-foreground);
+	opacity: 0.6;
+	color: var(--vscode-editorWatermark-foreground);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
