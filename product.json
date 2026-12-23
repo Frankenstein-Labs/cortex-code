@@ -18,7 +18,7 @@
 	"updateUrl": "",
 	"win32DirName": "Cortex",
 	"win32NameVersion": "Cortex",
-	"win32RegValueName": "Cortex",
+	"win32RegValueName": "PearAI",
 	"win32x64AppId": "{{D77B7E06-80BA-4137-BCF4-654B95CCEBC5}",
 	"win32arm64AppId": "{{D1ACE434-89C5-48D1-88D3-E2991DF85475}",
 	"win32x64UserAppId": "{{CC6B787D-37A0-49E8-AE24-8559A032BE0C}",
@@ -40,7 +40,7 @@
 		"serviceUrl": "https://open-vsx.org/vscode/gallery",
 		"itemUrl": "https://open-vsx.org/vscode/item",
 		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
-		"controlUrl": ""
+		"controlUrl": "https://az764295.vo.msecnd.net/extensions/marketplace.json"
 	},
 	"profileTemplatesUrl": "https://az764295.vo.msecnd.net/profile-templates/profile-templates.json",
 	"extensionRecommendations": {
