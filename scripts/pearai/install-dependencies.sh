@@ -30,4 +30,5 @@ execute "npm run build" "Failed to change back to the root directory"
 execute "npm install" "Failed to install dependencies with npm"
 
 # Success message
+# allow-any-unicode-next-line
 echo "Dependencies Installed Completed Successfully! ⭐"

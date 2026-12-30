@@ -21,9 +21,9 @@ PEARAI_SUBMODULE_PATH="./../pearai-submodule/extensions/vscode"
 
 # Build pearai submodule if enabled
 if [[ -n "$BUILD_PEARAI_SUBMODULE" ]]; then
-  cd extensions/pearai-submodule
-  ./scripts/install-and-build.sh
-  cd ../..
+	cd extensions/pearai-submodule
+	./scripts/install-and-build.sh
+	cd ../..
 fi
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -39,47 +39,47 @@ fi
 
 # Default paths for extension development - using relative paths from ROOT
 EXTENSION_PATHS=(
-    "${ROOT}/extensions/vscode"
+	"${ROOT}/extensions/vscode"
 )
 
 # Add PearAI extensions
 if [[ -d "${ROOT}/${PEARAI_ROO_CODE_PATH}" ]]; then
-    EXTENSION_PATHS+=("${ROOT}/${PEARAI_ROO_CODE_PATH}")
+	EXTENSION_PATHS+=("${ROOT}/${PEARAI_ROO_CODE_PATH}")
 else
-    echo "Warning: PearAI-Roo-Code extension path not found at ${ROOT}/${PEARAI_ROO_CODE_PATH}"
+	echo "Warning: PearAI-Roo-Code extension path not found at ${ROOT}/${PEARAI_ROO_CODE_PATH}"
 fi
 
 if [[ -d "${ROOT}/${PEARAI_SUBMODULE_PATH}" ]]; then
-    EXTENSION_PATHS+=("${ROOT}/${PEARAI_SUBMODULE_PATH}")
+	EXTENSION_PATHS+=("${ROOT}/${PEARAI_SUBMODULE_PATH}")
 else
-    echo "Warning: PearAI submodule vscode extension path not found at ${ROOT}/${PEARAI_SUBMODULE_PATH}"
+	echo "Warning: PearAI submodule vscode extension path not found at ${ROOT}/${PEARAI_SUBMODULE_PATH}"
 fi
 
 # Function to check if directory exists and add to extension paths
 add_extension_path() {
-    if [ -d "$1" ]; then
-        EXTENSION_PATHS+=("$1")
-    else
-        echo "Warning: Extension path $1 does not exist, skipping..."
-    fi
+	if [ -d "$1" ]; then
+		EXTENSION_PATHS+=("$1")
+	else
+		echo "Warning: Extension path $1 does not exist, skipping..."
+	fi
 }
 
 # Process command line arguments for extension paths
 process_args() {
-    local i=1
-    while [ $i -le $# ]; do
-        arg="${!i}"
-        if [[ "$arg" == "--ext-path="* ]]; then
-            path="${arg#*=}"
-            add_extension_path "$path"
-        elif [[ "$arg" == "--ext-path" && $(($i + 1)) -le $# ]]; then
-            j=$(($i + 1))
-            path="${!j}"
-            add_extension_path "$path"
-            ((i++))
-        fi
-        ((i++))
-    done
+	local i=1
+	while [ $i -le $# ]; do
+		arg="${!i}"
+		if [[ "$arg" == "--ext-path="* ]]; then
+			path="${arg#*=}"
+			add_extension_path "$path"
+		elif [[ "$arg" == "--ext-path" && $(($i + 1)) -le $# ]]; then
+			j=$(($i + 1))
+			path="${!j}"
+			add_extension_path "$path"
+			((i++))
+		fi
+		((i++))
+	done
 }
 
 function code() {

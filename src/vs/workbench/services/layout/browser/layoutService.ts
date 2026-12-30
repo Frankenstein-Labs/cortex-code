@@ -32,7 +32,7 @@ export const enum Parts {
 }
 
 export interface BubblyPartSettings {
-	margins: {left: number, top: number, right: number, bottom: number}
+	margins: { left: number, top: number, right: number, bottom: number }
 	borderRadius: number,
 	customTitleHeight?: number,// default: 35
 	customHeaderHeight?: number,// default: 35
@@ -57,9 +57,9 @@ export const bubblyParts: Record<string, BubblyPartSettings> = {
 	[Parts.EDITOR_PART]: defaultBubblySettings,
 	[Parts.PEAROVERLAY_PART]: {
 		borderRadius: 0,
-		margins: {left: 0, top: 0, right: 0, bottom: 0}
+		margins: { left: 0, top: 0, right: 0, bottom: 0 }
 	},
-	[Parts.ACTIVITYBAR_PART]: { margins: { left: 0, top: 0, right: 0, bottom: 0 }, borderRadius: 0}
+	[Parts.ACTIVITYBAR_PART]: { margins: { left: 0, top: 0, right: 0, bottom: 0 }, borderRadius: 0 }
 }
 
 export const enum ZenModeSettings {
@@ -172,7 +172,7 @@ export interface IWorkbenchLayoutService extends ILayoutService {
 	readonly onDidChangeZenMode: Event<boolean>;
 
 	/**
-	 * Pear AI Creator mode 🚀
+	 * Pear AI Creator mode
 	 */
 	readonly onDidChangeCreatorMode: Event<boolean>;
 

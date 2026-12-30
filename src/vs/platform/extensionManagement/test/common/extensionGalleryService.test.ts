@@ -51,11 +51,24 @@ suite('Extension Gallery Service', () => {
 	});
 
 	test('marketplace machine id', async () => {
-		const headers = await resolveMarketplaceHeaders(product.version, productService, environmentService, configurationService, fileService, storageService, NullTelemetryService);
+		const microsoftProductService = {
+			...productService,
+			extensionsGallery: {
+				...productService.extensionsGallery!,
+				serviceUrl: 'https://marketplace.visualstudio.com/_apis/public/gallery'
+			}
+		};
+		const headers = await resolveMarketplaceHeaders(product.version, microsoftProductService, environmentService, configurationService, fileService, storageService, NullTelemetryService);
 		assert.ok(headers['X-Market-User-Id']);
 		assert.ok(isUUID(headers['X-Market-User-Id']));
-		const headers2 = await resolveMarketplaceHeaders(product.version, productService, environmentService, configurationService, fileService, storageService, NullTelemetryService);
+		const headers2 = await resolveMarketplaceHeaders(product.version, microsoftProductService, environmentService, configurationService, fileService, storageService, NullTelemetryService);
 		assert.strictEqual(headers['X-Market-User-Id'], headers2['X-Market-User-Id']);
+	});
+
+	test('does not send machine identifiers to Open VSX', async () => {
+		const headers = await resolveMarketplaceHeaders(product.version, productService, environmentService, configurationService, fileService, storageService, NullTelemetryService);
+		assert.strictEqual(headers['X-Market-User-Id'], undefined);
+		assert.strictEqual(headers['VSCode-SessionId'], undefined);
 	});
 
 	test('sorting single extension version without target platform', async () => {

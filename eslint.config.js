@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 import { fileURLToPath } from 'url';
 
 import stylisticTs from '@stylistic/eslint-plugin-ts';
-import pluginLocal from 'eslint-plugin-local';
+import pluginLocal from './.eslint-plugin-local/index.js';
 import pluginJsdoc from 'eslint-plugin-jsdoc';
 
 import pluginHeader from 'eslint-plugin-header';
@@ -747,21 +747,7 @@ export default tseslint.config(
 			parser: tseslint.parser,
 		},
 		rules: {
-			'no-restricted-imports': [
-				'warn',
-				{
-					'paths': [
-						{
-							'name': 'electron',
-							'allowImportNames': [
-								'net',
-								'system-preferences',
-							],
-							'message': 'Only net and system-preferences are allowed to be imported from electron'
-						}
-					]
-				}
-			]
+			'local/code-electron-imports': 'warn'
 		}
 	},
 	{

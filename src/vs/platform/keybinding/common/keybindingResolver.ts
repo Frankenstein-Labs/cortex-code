@@ -176,7 +176,7 @@ export class KeybindingResolver {
 			}
 		}
 		// Sort the result array based on priority before returning
-    	return result.sort((a, b) => {
+		return result.sort((a, b) => {
 			const priorityA = a.isDefault ? (a.extensionId === 'pearai.pearai' ? 2 : 1) : 3;
 			const priorityB = b.isDefault ? (b.extensionId === 'pearai.pearai' ? 2 : 1) : 3;
 			return priorityA - priorityB;

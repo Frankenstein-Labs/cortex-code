@@ -259,16 +259,16 @@ class ViewContainersRegistryImpl extends Disposable implements IViewContainersRe
 
 class PearAIViewContainersRegistryImpl extends ViewContainersRegistryImpl implements IViewContainersRegistry {
 	override registerViewContainer(viewContainerDescriptor: IViewContainerDescriptor, viewContainerLocation: ViewContainerLocation, options?: { isDefault?: boolean; doNotRegisterOpenCommand?: boolean }): ViewContainer {
-	  // Register to sidebar instead of aux bar if non pearai integration
-	  if (
-		viewContainerLocation === ViewContainerLocation.AuxiliaryBar &&
-		!auxiliaryBarAllowedViewContainerIDs.includes(viewContainerDescriptor.id)
-	  ) {
-		viewContainerLocation = ViewContainerLocation.Sidebar;
-	  }
-	  return super.registerViewContainer(viewContainerDescriptor, viewContainerLocation, options);
+		// Register to sidebar instead of aux bar if non pearai integration
+		if (
+			viewContainerLocation === ViewContainerLocation.AuxiliaryBar &&
+			!auxiliaryBarAllowedViewContainerIDs.includes(viewContainerDescriptor.id)
+		) {
+			viewContainerLocation = ViewContainerLocation.Sidebar;
+		}
+		return super.registerViewContainer(viewContainerDescriptor, viewContainerLocation, options);
 	}
-  }
+}
 
 Registry.add(Extensions.ViewContainersRegistry, new PearAIViewContainersRegistryImpl());
 

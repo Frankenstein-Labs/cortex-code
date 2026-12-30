@@ -1,3 +1,8 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
 /* eslint-disable header/header */
 
 // @Himanshu: This Overlay layout is messed up.
@@ -143,32 +148,32 @@ export class PearOverlayPart extends Part {
 		this.webviewView = {
 			webview,
 			onDidChangeVisibility: () => {
-				return { dispose: () => {} };
+				return { dispose: () => { } };
 			},
 			onDispose: () => {
-				return { dispose: () => {} };
+				return { dispose: () => { } };
 			},
 
 			get title(): string | undefined {
 				return PEAR_OVERLAY_TITLE;
 			},
 			set title(value: string | undefined) {
-				if(value)webview.setTitle(value);
+				if (value) webview.setTitle(value);
 			},
 
 			get description(): string | undefined {
 				return undefined;
 			},
-			set description(value: string | undefined) {},
+			set description(value: string | undefined) { },
 
 			get badge() {
 				return undefined;
 			},
-			set badge(badge) {},
+			set badge(badge) { },
 
-			dispose: () => {},
+			dispose: () => { },
 
-			show: (preserveFocus) => {},
+			show: (preserveFocus) => { },
 		};
 
 		// 3. ask the webviewViewService to connect our webviewView to the webviewViewProvider, PearInventoryPanel
@@ -337,10 +342,10 @@ export class PearOverlayPart extends Part {
 		let messageReceived = false;
 
 		this.webviewView!.webview.onMessage((e) => {
-				// console.log("Received message from webview:", e.message);
-				if (e.message.messageType === "loaded" || e.message.messageType === "pong") {
-						messageReceived = true;
-				}
+			// console.log("Received message from webview:", e.message);
+			if (e.message.messageType === "loaded" || e.message.messageType === "pong") {
+				messageReceived = true;
+			}
 		});
 
 		this.webviewView!.webview.postMessage({ messageType: "ping" });
@@ -472,8 +477,8 @@ export class PearOverlayPart extends Part {
 		}
 	}
 
-	public async postMessageToWebview(msg: { messageType: string, payload: any, messageId?: string}): Promise<boolean> {
-		if(this._readyForMessage) {
+	public async postMessageToWebview(msg: { messageType: string, payload: any, messageId?: string }): Promise<boolean> {
+		if (this._readyForMessage) {
 			return this.webviewView!.webview.postMessage(msg);
 		} else {
 			this.queuedMessagesOnReady.push(msg);

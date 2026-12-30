@@ -1,3 +1,8 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
 /* eslint-disable local/code-no-unexternalized-strings */
 /* eslint-disable header/header */
 
@@ -387,17 +392,17 @@ export class CreatorOverlayPart extends Part {
 				get title(): string | undefined {
 					return CREATOR_OVERLAY_TITLE;
 				},
-				set title(value: string | undefined) {},
+				set title(value: string | undefined) { },
 
 				get description(): string | undefined {
 					return undefined;
 				},
-				set description(value: string | undefined) {},
+				set description(value: string | undefined) { },
 
 				get badge() {
 					return undefined;
 				},
-				set badge(badge) {},
+				set badge(badge) { },
 
 				dispose: () => {
 					onDisposeEmitter.fire();

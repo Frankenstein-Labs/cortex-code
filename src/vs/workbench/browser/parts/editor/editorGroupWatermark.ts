@@ -32,7 +32,8 @@ interface WatermarkEntry {
 	readonly when?: {
 		native?: ContextKeyExpression;
 		web?: ContextKeyExpression;
-	};}
+	};
+}
 
 const openPearAIChat: WatermarkEntry = { text: localize('watermark.openPearAIChat', "Open Chat"), id: 'pearai.focusContinueInput', when: { native: ContextKeyExpr.has('pearAIExtensionLoaded') } };
 const bigChat: WatermarkEntry = { text: localize('watermark.pearAIBigChat', "Big Chat"), id: 'pearai.resizeAuxiliaryBarWidth', when: { native: ContextKeyExpr.has('pearAIExtensionLoaded') } };

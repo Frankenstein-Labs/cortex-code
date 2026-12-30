@@ -1,3 +1,8 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
 /* eslint-disable header/header */
 
 import {
@@ -71,8 +76,7 @@ export interface IPearOverlayService extends IDisposable {
 
 export class PearOverlayService
 	extends Disposable
-	implements IPearOverlayService
-{
+	implements IPearOverlayService {
 	declare readonly _serviceBrand: undefined;
 
 	private readonly _pearOverlayPart: PearOverlayPart;
@@ -202,7 +206,7 @@ export class PearOverlayService
 		return this._pearOverlayPart.isVisible();
 	}
 
-	postMessageToWebview(msg: { messageType: string, payload: any, messageId?: string}): Promise<boolean> {
+	postMessageToWebview(msg: { messageType: string, payload: any, messageId?: string }): Promise<boolean> {
 		return this._pearOverlayPart.postMessageToWebview(msg);
 	}
 }
