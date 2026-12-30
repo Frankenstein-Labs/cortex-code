@@ -43,4 +43,6 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Compile
-        run: npx npm-run-all --max-old-space-size=4095 -lp compile download-builtin-extensions
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npx npm-run-all -lp compile download-builtin-extensions
