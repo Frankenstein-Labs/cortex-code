@@ -112,8 +112,11 @@ jobs:
           cd ..
           tar -czf cortex-linux-x64.tar.gz VSCode-linux-x64
 
+      # dpkg-shlibdeps (Dpkg::Shlibs::SymbolFile) crashes on ubuntu-latest, so
+      # a .deb failure must not block the tarball and the release.
       - name: Create Linux .deb
         if: runner.os == 'Linux'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx gulp vscode-linux-x64-prepare-deb && npx gulp vscode-linux-x64-build-deb
