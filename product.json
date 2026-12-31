@@ -14,7 +14,7 @@
 	"serverApplicationName": "code-server",
 	"serverDataFolderName": ".cortex-server",
 	"tunnelApplicationName": "code-tunnel",
-	"downloadUrl": "https://cortex.dev",
+	"downloadUrl": "https://cortexai.cc.cd",
 	"updateUrl": "",
 	"win32DirName": "Cortex",
 	"win32NameVersion": "Cortex",
@@ -34,15 +34,13 @@
 	"nodejsRepository": "https://nodejs.org",
 	"urlProtocol": "cortex",
 	"quality": "stable",
-	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
 	"extensionsGallery": {
 		"nlsBaseUrl": "",
 		"serviceUrl": "https://open-vsx.org/vscode/gallery",
 		"itemUrl": "https://open-vsx.org/vscode/item",
 		"resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
-		"controlUrl": "https://az764295.vo.msecnd.net/extensions/marketplace.json"
+		"controlUrl": "https://open-vsx.org/vscode/control"
 	},
-	"profileTemplatesUrl": "https://az764295.vo.msecnd.net/profile-templates/profile-templates.json",
 	"extensionRecommendations": {
 		"ms-dotnettools.csdevkit": {
 			"onFileOpen": [
@@ -1636,7 +1634,7 @@
 		"darwin-arm64": "appcenter://code?aid=be71415d-3893-4ae5-b453-e537b9668a10",
 		"darwin-universal": "appcenter://code?aid=de75e3cc-e22f-4f42-a03f-1409c21d8af8"
 	},
-	"enableTelemetry": true,
+	"enableTelemetry": false,
 	"aiConfig": {},
 	"msftInternalDomains": [
 		"redmond.corp.microsoft.com",
@@ -2320,7 +2318,6 @@
 		"welcomeViewTitle": "GitHub Copilot",
 		"welcomeViewContent": "You have access to [GitHub Copilot](command:extension.open?%5B%22github.copilot%22%5D), an AI-powered coding assistant, as a part of the Microsoft organization.\n Getting started with Copilot is easy - simply install the Copilot extension. [Learn more](https://aka.ms/copilot-overview)\n[Install GitHub Copilot](command:workbench.extensions.installExtension?%5B%22github.copilot%22%5D)"
 	},
-	"chatParticipantRegistry": "https://az764295.vo.msecnd.net/extensions/chat.json",
 	"builtInExtensions": [
 		{
 			"name": "ms-vscode.js-debug-companion",
@@ -2383,5 +2380,13 @@
 		"vs/code/electron-sandbox/workbench/workbench.js": "UfEYJUwE/3rVxokZpMqXUk+OC+ZVfikR++K0yTZ+on8"
 	},
 	"version": "1.96.4",
-	"target": "user"
+	"target": "user",
+	"cortex": {
+		"siteUrl": "https://cortexai.cc.cd",
+		"apiUrl": "https://cortexai.cc.cd/api",
+		"connectUrl": "https://cortexai.cc.cd/editor/connect",
+		"downloadUrl": "https://cortexai.cc.cd/api/download",
+		"healthUrl": "https://cortexai.cc.cd/api/health",
+		"repository": "https://github.com/Frankenstein-Labs/cortex-code"
+	}
 }
