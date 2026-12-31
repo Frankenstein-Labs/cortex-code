@@ -1,0 +1,73 @@
+{
+  "name": "cortex",
+  "displayName": "Cortex",
+  "description": "Cortex account, AI chat and platform integration",
+  "publisher": "frankenstein-labs",
+  "license": "MIT",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "authentication": [
+      {
+        "id": "cortex",
+        "label": "Cortex"
+      }
+    ],
+    "commands": [
+      {
+        "command": "cortex.signIn",
+        "title": "Sign In",
+        "category": "Cortex"
+      },
+      {
+        "command": "cortex.signOut",
+        "title": "Sign Out",
+        "category": "Cortex"
+      },
+      {
+        "command": "cortex.status",
+        "title": "Show Account Status",
+        "category": "Cortex"
+      },
+      {
+        "command": "cortex.chat",
+        "title": "Ask Cortex",
+        "category": "Cortex"
+      }
+    ],
+    "configuration": {
+      "title": "Cortex",
+      "properties": {
+        "cortex.siteUrl": {
+          "type": "string",
+          "default": "https://cortexai.cc.cd",
+          "description": "Cortex platform used for sign-in, AI requests and downloads."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "gulp compile-extension:cortex",
+    "watch": "gulp watch-extension:cortex",
+    "vscode:prepublish": "npm run compile"
+  }
+}
